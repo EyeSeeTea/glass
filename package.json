@@ -109,7 +109,7 @@
         "start-profiling": "craco start",
         "postinstall": "yarn localize",
         "prebuild": "yarn localize && yarn test",
-        "build-folder": "rm -rf build/ && react-scripts build && yarn run manifest && cp -r i18n icon.png build",
+        "build-folder": "rm -rf build/ && REACT_APP_DHIS2_AUTH='' REACT_APP_DHIS2_TOKEN='' REACT_APP_DHIS2_TOKEN_PROD='' react-scripts build && yarn run manifest && cp -r i18n icon.png build",
         "build-app": "yarn build-folder && rm -f ${npm_package_name}-${npm_package_version}.zip && cd build && zip --quiet -r ../${npm_package_name}-${npm_package_version}.zip *",
         "build": "yarn build-app && yarn build-amc-recalculate && yarn build-async-deletions && yarn build-async-uploads",
         "test": "jest --passWithNoTests",
